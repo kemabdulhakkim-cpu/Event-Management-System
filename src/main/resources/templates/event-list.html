@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Events (Admin View)</title>
+    <style>
+        /* Styling is omitted for brevity, focusing on the Thymeleaf logic */
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; color: #333; }
+        .container { background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 900px; margin: auto; }
+        h1 { color: #3b5998; border-bottom: 2px solid #3b5998; padding-bottom: 10px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+        .admin-actions { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .add-button { padding: 10px 20px; background-color: #28a745; color: white; border-radius: 5px; text-decoration: none; transition: background-color 0.2s; }
+        .delete-button { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .message-box { padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: bold; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f2f2f2; color: #3b5998; font-weight: 600; }
+        .full { color: red; font-weight: bold; }
+        .available { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back-link">&leftarrow; Back to Home</a>
+    <h1>All Available Events</h1>
+
+    <!-- Display Messages (Success/Error from redirects) -->
+    <div th:if="${successMessage}" class="message-box success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="message-box error" th:text="${errorMessage}"></div>
+
+    <!-- Admin Action Bar -->
+    <div class="admin-actions">
+        <!-- Add Box (Button) -->
+        <a th:href="@{/events/add}" class="add-button">+ Add New Event</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Registered/Capacity</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Corrected access to properties using event.name, event.id, etc. -->
+        <tr th:each="event : ${events}">
+            <td th:text="${event.id}">1</td>
+            <td th:text="${event.name}">Tech Summit</td>
+            <td th:text="${event.date}">2025-12-10</td>
+            <td><span th:text="${event.registeredCount}">0</span> / <span th:text="${event.capacity}">100</span></td>
+
+            <!-- Use comparison logic for status -->
+            <td th:class="${event.registeredCount >= event.capacity} ? 'full' : 'available'">
+                <span th:if="${event.registeredCount < event.capacity}">Available</span>
+                <span th:unless="${event.registeredCount < event.capacity}">Full</span>
+            </td>
+
+            <td>
+                <!-- Register Button (for users) -->
+                <a th:if="${event.registeredCount < event.capacity}"
+                   th:href="@{/events/register(eventId=${event.id})}"
+                   style="margin-right: 10px; color: #007bff; text-decoration: none;">Register</a>
+
+                <!-- Remove Box (Button) - uses a POST form for deletion -->
+                <form th:action="@{/events/delete/{id}(id=${event.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this event? This action cannot be undone.');">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${events.isEmpty()}" style="margin-top: 20px; color: gray;">No events are currently scheduled.</p>
+</div>
+
+</body>
+</html>

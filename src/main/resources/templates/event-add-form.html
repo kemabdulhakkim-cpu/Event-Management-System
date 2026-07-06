@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Event</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: auto;
+        }
+        h1 { color: #3b5998; border-bottom: 2px solid #3b5998; padding-bottom: 10px; }
+        .back-link { display: block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        /* Inputs use standard type attributes */
+        input[type="text"], input[type="date"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        button:hover { background-color: #1e7e34; }
+        .error { color: red; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/events/list" class="back-link">&leftarrow; Back to Event List</a>
+    <h1>Create New Event</h1>
+
+    <!-- Display Error Messages -->
+    <p th:if="${errorMessage}" class="error" th:text="${errorMessage}"></p>
+
+    <!-- Form uses POST mapping to the /events/add endpoint -->
+    <form th:action="@{/events/add}" th:object="${event}" method="post">
+
+        <!-- Name Field -->
+        <label for="name">Event Name:</label>
+        <input type="text" id="name" required th:field="*{name}" />
+
+        <!-- CRITICAL: Use type="date" and th:field to rely on Java's @DateTimeFormat fix -->
+        <label for="date">Date (YYYY-MM-DD):</label>
+        <input type="date" id="date" required th:field="*{date}" />
+
+        <!-- Capacity Field -->
+        <label for="capacity">Maximum Capacity:</label>
+        <input type="number" id="capacity" min="1" required th:field="*{capacity}" />
+
+        <button type="submit">Create Event</button>
+    </form>
+</div>
+
+</body>
+</html>

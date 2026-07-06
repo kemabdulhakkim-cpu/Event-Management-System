@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Event Feedback</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 { color: #3b5998; border-bottom: 2px solid #3b5998; padding-bottom: 10px; }
+        .back-link { display: block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        select, textarea, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #f39c12; /* Orange for submission */
+            color: white;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        button:hover { background-color: #e67e22; }
+        .message-box { padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: bold; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back-link">&leftarrow; Back to Home</a>
+    <h1>Submit Event Feedback</h1>
+
+    <div th:if="${errorMessage}" class="message-box error" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/feedback/submit}" th:object="${feedback}" method="post">
+
+        <label for="eventId">Select Event Attended:</label>
+        <!-- CORRECTED: This section now correctly iterates over the 'events' list from the model -->
+        <select id="eventId" th:field="*{eventId}" required>
+            <option value="">-- Select One --</option>
+            <option th:each="event : ${events}"
+                    th:value="${event.id}"
+                    th:text="${event.name + ' (' + event.date + ')'}">
+                Event Name (Date)
+            </option>
+        </select>
+
+        <label for="attendeeId">Your Attendee ID:</label>
+        <input type="number" id="attendeeId" th:field="*{attendeeId}" placeholder="Enter the ID you received upon registration" required />
+
+        <label for="rating">Rating (1-5):</label>
+        <input type="number" id="rating" th:field="*{rating}" min="1" max="5" required />
+
+        <label for="comments">Comments:</label>
+        <textarea id="comments" th:field="*{comments}" rows="4"></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+</body>
+</html>

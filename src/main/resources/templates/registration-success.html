@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Confirmed</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #e6f7ff; color: #333; text-align: center; }
+        .container { background: #ffffff; padding: 50px; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.15); max-width: 600px; margin: auto; border: 2px solid #007bff; }
+        h1 { color: #007bff; font-size: 2em; }
+        p { font-size: 1.1em; margin-top: 15px; }
+        .event-info { background: #f0f8ff; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #b3d9ff; }
+        .buttons a { display: inline-block; padding: 10px 20px; margin: 15px 10px; text-decoration: none; background-color: #28a745; color: white; border-radius: 5px; }
+
+        /* Update Box Styling */
+        .update-box {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ffc107;
+            background-color: #fffde7;
+            border-radius: 8px;
+        }
+        .update-box label { display: block; font-weight: bold; margin-top: 10px; }
+        .update-box input { width: 98%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        .update-box button { background-color: #ffc107; color: #333; padding: 10px 15px; margin-top: 20px; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><span th:text="${message}">Registration successful!</span></h1>
+
+    <p>Thank you for registering for the event:</p>
+
+    <div class="event-info">
+        <strong th:text="${event.name}">Event Name Placeholder</strong>
+        <p>Your unique ID is: <strong style="color: #dc3545;" th:text="${attendee.id}">[ID]</strong></p>
+    </div>
+
+    <!-- START OF "UPDATE BOX" FUNCTIONALITY -->
+    <div class="update-box">
+        <h2>Your Registration Details (Update/Edit Box)</h2>
+        <!-- Form shows current details; fully editable feature requires backend POST endpoint not currently built -->
+        <form action="#" method="post">
+
+            <label for="regName">Full Name:</label>
+            <!-- THYMELEAF: Uses th:value to display the registered name -->
+            <input type="text" id="regName" th:value="${attendee.name}" readonly>
+
+            <label for="regEmail">Email Address:</label>
+            <!-- THYMELEAF: Uses th:value to display the registered email -->
+            <input type="text" id="regEmail" th:value="${attendee.email}" readonly>
+
+            <button type="button">
+                Mock Update (Feature Not Fully Implemented)
+            </button>
+            <p style="font-size: 0.9em; color: gray;">
+                You must implement the backend PUT/POST endpoint to make this functional.
+            </p>
+        </form>
+    </div>
+    <!-- END OF "UPDATE BOX" FUNCTIONALITY -->
+
+    <div class="buttons">
+        <a href="/events/list">View All Events</a>
+        <a href="/">Go to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

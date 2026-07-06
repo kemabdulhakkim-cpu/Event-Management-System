@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Organizer Reports</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; color: #333; }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: auto;
+        }
+        h1 { color: #3b5998; border-bottom: 2px solid #3b5998; padding-bottom: 10px; margin-bottom: 30px; }
+        h2 { color: #5a5a5a; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 40px; }
+        .back-link { display: block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; font-size: 0.9em; }
+        th { background-color: #e9ecef; color: #3b5998; font-weight: 600; }
+        .empty-message { color: gray; margin-top: 10px; }
+
+        /* Specific Feedback Styling */
+        .rating-5 { color: green; font-weight: bold; }
+        .rating-1 { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back-link">&leftarrow; Back to Home</a>
+    <h1>Organizer Reports and Data Tables</h1>
+
+    <!-- 1. ATTENDEE REGISTRATION TABLE -->
+    <h2>Registered Attendees</h2>
+    <!-- FIX: Removing th:if/th:unless to always show the table headers -->
+    <div th:if="${allAttendees.isEmpty()}" class="empty-message">No attendees have registered yet.</div>
+    <table>
+        <thead>
+        <tr>
+            <th>Attendee ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Event ID</th>
+            <th>Registration Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iterate through allAttendees list only if data exists -->
+        <tr th:each="attendee : ${allAttendees}">
+            <td th:text="${attendee.id}">1</td>
+            <td th:text="${attendee.name}">John Doe</td>
+            <td th:text="${attendee.email}">john@example.com</td>
+            <td th:text="${attendee.eventId}">1</td>
+            <td th:text="${attendee.registrationDate}">2025-10-29</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- 2. SUBMITTED FEEDBACK TABLE -->
+    <h2>Submitted Feedback</h2>
+    <!-- FIX: Keep the message for feedback as requested, but ensure logic is consistent -->
+    <div th:if="${allFeedback.isEmpty()}" class="empty-message">No feedback has been submitted yet.</div>
+    <table th:unless="${allFeedback.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Feedback ID</th>
+            <th>Event ID</th>
+            <th>Attendee ID</th>
+            <th>Rating</th>
+            <th>Comments</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iterate through allFeedback list -->
+        <tr th:each="feedback : ${allFeedback}">
+            <td th:text="${feedback.id}">1</td>
+            <td th:text="${feedback.eventId}">1</td>
+            <td th:text="${feedback.attendeeId}">1</td>
+            <!-- Conditional styling based on rating -->
+            <td th:class="${feedback.rating >= 4} ? 'rating-5' : (${feedback.rating <= 2} ? 'rating-1' : '')"
+                th:text="${feedback.rating}">5</td>
+            <td th:text="${feedback.comments}">Great event, very informative!</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
